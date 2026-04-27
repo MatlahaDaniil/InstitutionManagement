@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>@ViewData["Title"] — Student</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/LayoutStudent.css" asp-append-version="true" />
+</head>
+<body>
+
+    <header>
+        <a asp-controller="Student"
+           asp-action="Index"
+           asp-route-studentId="@ViewBag.StudentId"
+           class="logo">
+            📖 Diary<span>Book</span>
+        </a>
+
+        <nav>
+            <a asp-controller="Student"
+               asp-action="Index"
+               asp-route-studentId="@ViewBag.StudentId">
+                🏠 Головна
+            </a>
+        </nav>
+
+        <div class="header-right">
+            <div class="institution-tag">Student</div>
+            <div class="admin-avatar">С</div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside>
+            <div class="sidebar-section">
+                <div class="sidebar-title">Кабінет студента</div>
+
+                <a asp-controller="Student"
+                   asp-action="Index"
+                   asp-route-studentId="@ViewBag.StudentId"
+                   class="sidebar-btn">
+                    🏠 Головна
+                </a>
+
+                <a asp-controller="Student"
+                   asp-action="Schedule"
+                   asp-route-studentId="@ViewBag.StudentId"
+                   class="sidebar-btn">
+                    🗓 Мій розклад
+                </a>
+
+                <a asp-controller="Student"
+                   asp-action="Grades"
+                   asp-route-studentId="@ViewBag.StudentId"
+                   class="sidebar-btn">
+                    📊 Мої оцінки
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Акаунт</div>
+
+                <a asp-controller="Auth"
+                   asp-action="LogIn"
+                   class="sidebar-btn logout-btn">
+                    🚪 Вийти
+                </a>
+            </div>
+        </aside>
+
+        <main>
+            @RenderBody()
+        </main>
+    </div>
+
+</body>
+</html>

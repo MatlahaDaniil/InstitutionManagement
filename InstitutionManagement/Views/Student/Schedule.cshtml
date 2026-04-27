@@ -1,0 +1,91 @@
+﻿@model InstitutionManagement.ViewModel.StudentScheduleViewModel
+
+@{
+    ViewData["Title"] = "Мій розклад";
+    Layout = "~/Views/Shared/_LayoutStudent.cshtml";
+    ViewBag.StudentId = Model.StudentId;
+}
+
+<div class="page-hd">
+    <div>
+        <div class="page-title">Мій <em>розклад</em></div>
+        <div class="page-sub">Група @Model.GroupNumber</div>
+    </div>
+</div>
+
+<div class="week-nav">
+    <a asp-action="Schedule"
+       asp-route-studentId="@Model.StudentId"
+       asp-route-weekStart="@Model.WeekStart.AddDays(-7).ToString("yyyy-MM-dd")">
+        ← Попередній
+    </a>
+
+    <div class="week-title">
+        @Model.WeekStart.ToString("dd.MM.yyyy")
+        —
+        @Model.WeekStart.AddDays(5).ToString("dd.MM.yyyy")
+    </div>
+
+    <a asp-action="Schedule"
+       asp-route-studentId="@Model.StudentId"
+       asp-route-weekStart="@Model.WeekStart.AddDays(7).ToString("yyyy-MM-dd")">
+        Наступний →
+    </a>
+</div>
+
+<div class="schedule-grid">
+    <div></div>
+
+    @foreach (var date in Model.WeekDays)
+    {
+        <div class="schedule-day">
+            <div>@GetDayName(date)</div>
+            <small>@date.ToString("dd.MM")</small>
+        </div>
+    }
+
+    @for (int lesson = 1; lesson <= 7; lesson++)
+    {
+        <div class="lesson-num">@lesson</div>
+
+        @foreach (var date in Model.WeekDays)
+        {
+            var item = Model.ScheduleItems
+            .FirstOrDefault(x => x.LessonDate == date && x.LessonNumber == lesson);
+
+            <div class="schedule-cell student-schedule-cell">
+                @if (item != null)
+                {
+                    <div class="cell-subject">@item.SubjectName</div>
+                    <div class="cell-teacher">@item.TeacherName</div>
+
+                    @if (!string.IsNullOrWhiteSpace(item.Description))
+                    {
+                        <div class="cell-desc">@item.Description</div>
+                    }
+                }
+                else
+                {
+                    <div class="cell-empty">—</div>
+                }
+            </div>
+        }
+    }
+</div>
+
+@functions {
+    private string GetDayName(DateOnly date)
+    {
+        return date.DayOfWeek switch
+        {
+            DayOfWeek.Monday => "Понеділок",
+            DayOfWeek.Tuesday => "Вівторок",
+            DayOfWeek.Wednesday => "Середа",
+            DayOfWeek.Thursday => "Четвер",
+            DayOfWeek.Friday => "Пʼятниця",
+            DayOfWeek.Saturday => "Субота",
+            DayOfWeek.Sunday => "Неділя",
+            _ => ""
+        };
+    }
+}

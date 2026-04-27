@@ -1,0 +1,53 @@
+﻿@model InstitutionManagement.ViewModel.TeacherSubjectsViewModel
+
+@{
+    ViewData["Title"] = "Мої предмети";
+    Layout = "~/Views/Shared/_LayoutTeacher.cshtml";
+    ViewBag.TeacherId = Model.TeacherId;
+}
+
+<div class="page-hd">
+    <div>
+        <div class="page-title">Мої <em>предмети</em></div>
+        <div class="page-sub">Предмети, які вам призначив адміністратор</div>
+    </div>
+</div>
+
+<div class="subjects-grid">
+    @if (Model.Subjects.Any())
+    {
+        @foreach (var s in Model.Subjects)
+        {
+            <div class="subject-card">
+                <div class="subject-top">
+                    <div class="subject-icon">📚</div>
+                    <div>
+                        <div class="subject-name">@s.Name</div>
+                        <div class="subject-faculty">@s.FacultyName</div>
+                    </div>
+                </div>
+
+                <div class="subject-meta">
+                    <span>🏛 @s.FacultyName</span>
+                </div>
+
+                <a asp-controller="Teacher"
+                   asp-action="SubjectDetails"
+                   asp-route-teacherId="@Model.TeacherId"
+                   asp-route-subjectId="@s.Id"
+                   class="btn-open-subject">
+                    Відкрити предмет →
+                </a>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="table-card">
+            <div class="empty-state">
+                <div class="empty-title">Предметів ще немає</div>
+                <div class="empty-sub">Адміністратор ще не прив’язав вас до предметів.</div>
+            </div>
+        </div>
+    }
+</div>

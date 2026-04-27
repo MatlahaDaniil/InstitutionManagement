@@ -1,0 +1,150 @@
+﻿@model InstitutionManagement.ViewModel.UsersPageViewModel
+
+@{
+    ViewData["Title"] = "Користувачі";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="admin-page-shell">
+
+    <div class="page-hero">
+        <div>
+            <div class="page-title">Користувачі</div>
+            <div class="page-sub">Усі студенти, викладачі та адміністратори системи</div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid stats-grid">
+        <div class="glass-card stat-box">
+            <div class="stat-box-icon blue">👥</div>
+            <div>
+                <div class="stat-box-value">@Model.TotalCount</div>
+                <div class="stat-box-label">Всього користувачів</div>
+            </div>
+        </div>
+
+        <div class="glass-card stat-box">
+            <div class="stat-box-icon green">🎓</div>
+            <div>
+                <div class="stat-box-value">@Model.StudentsCount</div>
+                <div class="stat-box-label">Студенти</div>
+            </div>
+        </div>
+
+        <div class="glass-card stat-box">
+            <div class="stat-box-icon violet">📘</div>
+            <div>
+                <div class="stat-box-value">@Model.TeachersCount</div>
+                <div class="stat-box-label">Викладачі</div>
+            </div>
+        </div>
+
+        <div class="glass-card stat-box">
+            <div class="stat-box-icon red">🛡</div>
+            <div>
+                <div class="stat-box-value">@Model.AdminsCount</div>
+                <div class="stat-box-label">Адміністратори</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card users-table-card">
+        <div class="card-header-line">
+            <div>
+                <div class="card-title-main">Список користувачів</div>
+                <div class="card-title-sub">Упорядковано за ПІБ</div>
+            </div>
+            <div class="header-chip">Total: @Model.TotalCount</div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="admin-table users-table">
+                <thead>
+                    <tr>
+                        <th>Користувач</th>
+                        <th>Логін</th>
+                        <th>Роль</th>
+                        <th>Установа</th>
+                        <th>Додатково</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Users != null && Model.Users.Any())
+                    {
+                        @foreach (var user in Model.Users)
+                        {
+                            var initials = "";
+                            if (!string.IsNullOrWhiteSpace(user.FullName))
+                            {
+                                var parts = user.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                                initials = string.Concat(parts.Take(2).Select(p => p[0])).ToUpper();
+                            }
+
+                            var roleClass = user.Role switch
+                            {
+                                "Student" => "role-student",
+                                "Teacher" => "role-teacher",
+                                "Admin" => "role-admin",
+                                _ => "role-default"
+                            };
+
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-avatar">
+                                            @(string.IsNullOrWhiteSpace(initials) ? "?" : initials)
+                                        </div>
+                                        <div>
+                                            <div class="user-name">@user.FullName</div>
+                                            <div class="user-email">
+                                                @(!string.IsNullOrWhiteSpace(user.Email) ? user.Email : "—")
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="mono-pill">@user.Login</span>
+                                </td>
+
+                                <td>
+                                    <span class="role-tag @roleClass">@user.Role</span>
+                                </td>
+
+                                <td>
+                                    <span class="institution-pill">
+                                        @(!string.IsNullOrWhiteSpace(user.InstitutionName) ? user.InstitutionName : "—")
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(user.ExtraInfo))
+                                    {
+                                        <span class="extra-info">@user.ExtraInfo</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="empty-dash">—</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5">
+                                <div class="empty-state">
+                                    <div class="empty-icon">📭</div>
+                                    <div class="empty-title">Користувачів не знайдено</div>
+                                    <div class="empty-sub">У базі даних поки немає записів для відображення.</div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

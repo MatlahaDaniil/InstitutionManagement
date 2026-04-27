@@ -1,0 +1,112 @@
+﻿@model InstitutionManagement.ViewModel.InstitutionsPageViewModel
+
+@{
+    ViewData["Title"] = "Установи";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+
+<div class="admin-page-shell">
+
+    <div class="page-hero">
+        <div>
+            <div class="page-title">Установи</div>
+            <div class="page-sub">Структура навчальних установ у системі</div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid stats-grid">
+        <div class="glass-card stat-box">
+            <div class="stat-box-icon blue">🏫</div>
+            <div>
+                <div class="stat-box-value">@Model.TotalInstitutions</div>
+                <div class="stat-box-label">Всього установ</div>
+            </div>
+        </div>
+
+        <div class="glass-card stat-box">
+            <div class="stat-box-icon green">🎓</div>
+            <div>
+                <div class="stat-box-value">@Model.TotalStudents</div>
+                <div class="stat-box-label">Студентів</div>
+            </div>
+        </div>
+
+        <div class="glass-card stat-box">
+            <div class="stat-box-icon violet">📘</div>
+            <div>
+                <div class="stat-box-value">@Model.TotalTeachers</div>
+                <div class="stat-box-label">Викладачів</div>
+            </div>
+        </div>
+
+        <div class="glass-card stat-box">
+            <div class="stat-box-icon red">🛡</div>
+            <div>
+                <div class="stat-box-value">@Model.TotalAdmins</div>
+                <div class="stat-box-label">Адмінів</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card users-table-card">
+        <div class="card-header-line">
+            <div>
+                <div class="card-title-main">Список установ</div>
+                <div class="card-title-sub">Коротка структура кожної установи</div>
+            </div>
+            <div class="header-chip">Total: @Model.TotalInstitutions</div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="admin-table institutions-table">
+                <thead>
+                    <tr>
+                        <th>Установа</th>
+                        <th>Факультети</th>
+                        <th>Групи</th>
+                        <th>Студенти</th>
+                        <th>Викладачі</th>
+                        <th>Адміни</th>
+                        <th>Всього користувачів</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Institutions != null && Model.Institutions.Any())
+                    {
+                        @foreach (var institution in Model.Institutions)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="institution-cell">
+                                        <div class="institution-icon">🏛</div>
+                                        <div class="institution-name">@institution.Name</div>
+                                    </div>
+                                </td>
+                                <td><span class="count-pill">@institution.FacultiesCount</span></td>
+                                <td><span class="count-pill">@institution.GroupsCount</span></td>
+                                <td><span class="count-pill">@institution.StudentsCount</span></td>
+                                <td><span class="count-pill">@institution.TeachersCount</span></td>
+                                <td><span class="count-pill">@institution.AdminsCount</span></td>
+                                <td><span class="count-pill count-pill-total">@institution.TotalUsers</span></td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <div class="empty-icon">🏫</div>
+                                    <div class="empty-title">Установ не знайдено</div>
+                                    <div class="empty-sub">Дані для цієї сторінки поки відсутні.</div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

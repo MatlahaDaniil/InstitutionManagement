@@ -1,0 +1,942 @@
+﻿@using InstitutionManagement.ViewModel
+@using System.Text.Encodings.Web
+@model InstitutionAdminViewModel
+
+@{
+    ViewData["Title"] = "Адмін установи";
+    Layout = "~/Views/Shared/_LayoutInstitutionAdmin.cshtml";
+}
+
+<div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-icon rust">👨‍🏫</div>
+        <div>
+            <div class="stat-num">@Model.TeachersCount</div>
+            <div class="stat-lbl">Вчителів</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">🎓</div>
+        <div>
+            <div class="stat-num">@Model.StudentsCount</div>
+            <div class="stat-lbl">Студентів</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon blue">📂</div>
+        <div>
+            <div class="stat-num">@Model.GroupsCount</div>
+            <div class="stat-lbl">Груп</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon gold">📚</div>
+        <div>
+            <div class="stat-num">@Model.SubjectsCount</div>
+            <div class="stat-lbl">Предметів</div>
+        </div>
+    </div>
+</div>
+
+@if (Model.CurrentTab == "Teachers")
+{
+    <div class="page-hd">
+        <div>
+            <div class="page-title">Список <em>вчителів</em></div>
+            <div class="page-sub">Управління педагогічним складом установи</div>
+        </div>
+
+        <button type="button" class="btn-add" onclick="resetTeacherModal(); openModal('teacher')">
+            + Додати вчителя
+        </button>
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>ПІБ / Email</th>
+                    <th>Телефон</th>
+                    <th>Логін</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Teachers.Any())
+                {
+                    @foreach (var t in Model.Teachers)
+                    {
+                        <tr>
+                            <td>
+                                <div class="person-cell">
+                                    <div class="p-avatar">@t.Initials</div>
+                                    <div>
+                                        <div class="p-name">@t.FullName</div>
+                                        <div class="p-email">@t.Email</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>@(t.Phone ?? "—")</td>
+                            <td><span class="tag tag-rust">@t.Login</span></td>
+                            <td>
+                                <div class="row-actions">
+                                    <button type="button"
+                                            class="btn-edit"
+                                            onclick="editTeacher('@t.Id', '@Html.Raw(JavaScriptEncoder.Default.Encode(t.FullName))', '@Html.Raw(JavaScriptEncoder.Default.Encode(t.Email))', '@Html.Raw(JavaScriptEncoder.Default.Encode(t.Phone ?? ""))', '@Html.Raw(JavaScriptEncoder.Default.Encode(t.Login))')">
+                                        Редагувати
+                                    </button>
+
+                                    <form asp-action="DeleteTeacher" method="post" onsubmit="return confirm('Видалити вчителя?')">
+                                        <input type="hidden" name="id" value="@t.Id" />
+                                        <input type="hidden" name="adminId" value="@Model.AdminId" />
+                                        <button type="submit" class="btn-del">Видалити</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4">
+                            <div class="empty-state">
+                                <div class="empty-title">Вчителів ще немає</div>
+                                <div class="empty-sub">Додайте першого вчителя установи.</div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@if (Model.CurrentTab == "Students")
+{
+    <div class="page-hd">
+        <div>
+            <div class="page-title">Список <em>студентів</em></div>
+            <div class="page-sub">Управління студентами установи</div>
+        </div>
+
+        <button type="button" class="btn-add" onclick="resetStudentModal(); openModal('student')">
+            + Додати студента
+        </button>
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>ПІБ / Email</th>
+                    <th>Логін</th>
+                    <th>Група</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Students.Any())
+                {
+                    @foreach (var s in Model.Students)
+                    {
+                        <tr>
+                            <td>
+                                <div class="person-cell">
+                                    <div class="p-avatar">@s.Initials</div>
+                                    <div>
+                                        <div class="p-name">@s.FullName</div>
+                                        <div class="p-email">@s.Email</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="tag tag-green">@s.Login</span></td>
+                            <td><span class="tag tag-blue">@s.GroupName</span></td>
+                            <td>
+                                <div class="row-actions">
+                                    <button type="button"
+                                            class="btn-edit"
+                                            onclick="editStudent('@s.Id', '@Html.Raw(JavaScriptEncoder.Default.Encode(s.FullName))', '@Html.Raw(JavaScriptEncoder.Default.Encode(s.Email))', '@Html.Raw(JavaScriptEncoder.Default.Encode(s.Login))', '@s.GroupId')">
+                                        Редагувати
+                                    </button>
+
+                                    <form asp-action="DeleteStudent" method="post" onsubmit="return confirm('Видалити студента?')">
+                                        <input type="hidden" name="id" value="@s.Id" />
+                                        <input type="hidden" name="adminId" value="@Model.AdminId" />
+                                        <button type="submit" class="btn-del">Видалити</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4">
+                            <div class="empty-state">
+                                <div class="empty-title">Студентів ще немає</div>
+                                <div class="empty-sub">Створіть групу, а потім додайте студентів.</div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@if (Model.CurrentTab == "Faculties")
+{
+    <div class="page-hd">
+        <div>
+            <div class="page-title">Список <em>факультетів</em></div>
+            <div class="page-sub">Факультети установи, до яких прив’язуються групи та предмети</div>
+        </div>
+
+        <button type="button" class="btn-add" onclick="resetFacultyModal(); openModal('faculty')">
+            + Додати факультет
+        </button>
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Назва факультету</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Faculties.Any())
+                {
+                    @foreach (var f in Model.Faculties)
+                    {
+                        <tr>
+                            <td><span class="tag tag-rust">@f.Name</span></td>
+                            <td>
+                                <div class="row-actions">
+                                    <button type="button"
+                                            class="btn-edit"
+                                            onclick="editFaculty('@f.Id', '@Html.Raw(JavaScriptEncoder.Default.Encode(f.Name))')">
+                                        Редагувати
+                                    </button>
+
+                                    <form asp-action="DeleteFaculty" method="post" onsubmit="return confirm('Видалити факультет?')">
+                                        <input type="hidden" name="id" value="@f.Id" />
+                                        <input type="hidden" name="adminId" value="@Model.AdminId" />
+                                        <button type="submit" class="btn-del">Видалити</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="2">
+                            <div class="empty-state">
+                                <div class="empty-title">Факультетів ще немає</div>
+                                <div class="empty-sub">Спочатку створіть факультет, потім додавайте групи та предмети.</div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@if (Model.CurrentTab == "TeacherGroups")
+{
+    <div class="page-hd">
+        <div>
+            <div class="page-title">Зв’язок <em>вчитель → група</em></div>
+            <div class="page-sub">Оберіть вчителя та групи, які він веде</div>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <form asp-action="SaveTeacherGroups" method="post">
+            <input type="hidden" name="adminId" value="@Model.AdminId" />
+
+            <div class="modal-body">
+                <div class="mfield">
+                    <label>Вчитель</label>
+                    <select name="teacherId" required>
+                        <option value="">— оберіть вчителя —</option>
+                        @foreach (var t in Model.Teachers)
+                        {
+                            <option value="@t.Id">@t.FullName</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mfield">
+                    <label>Групи</label>
+
+                    @if (Model.Groups.Any())
+                    {
+                        <div class="check-list">
+                            @foreach (var g in Model.Groups)
+                            {
+                                <label class="check-item">
+                                    <input type="checkbox" name="groupIds" value="@g.Id" />
+                                    @g.GroupNumber — @g.FacultyName
+                                </label>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="form-warning">Спочатку створіть хоча б одну групу.</div>
+                    }
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="submit" class="btn-save">Зберегти зв’язки</button>
+            </div>
+        </form>
+    </div>
+}
+@if (Model.CurrentTab == "TeacherSubjects")
+{
+    <div class="page-hd">
+        <div>
+            <div class="page-title">Зв’язок <em>вчитель → предмет</em></div>
+            <div class="page-sub">Оберіть вчителя та предмети, які він викладає</div>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <form asp-action="SaveTeacherSubjects" method="post">
+            <input type="hidden" name="adminId" value="@Model.AdminId" />
+
+            <div class="modal-body">
+                <div class="mfield">
+                    <label>Вчитель</label>
+                    <select name="teacherId" required>
+                        <option value="">— оберіть вчителя —</option>
+                        @foreach (var t in Model.Teachers)
+                        {
+                            <option value="@t.Id">@t.FullName</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mfield">
+                    <label>Предмети</label>
+
+                    @if (Model.Subjects.Any())
+                    {
+                        <div class="check-list">
+                            @foreach (var s in Model.Subjects)
+                            {
+                                <label class="check-item">
+                                    <input type="checkbox" name="subjectIds" value="@s.Id" />
+                                    @s.Name — @s.FacultyName
+                                </label>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="form-warning">Спочатку створіть хоча б один предмет.</div>
+                    }
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="submit" class="btn-save">Зберегти зв’язки</button>
+            </div>
+        </form>
+    </div>
+}
+@if (Model.CurrentTab == "Groups")
+{
+    <div class="page-hd">
+        <div>
+            <div class="page-title">Список <em>груп</em></div>
+            <div class="page-sub">Групи та факультети установи</div>
+        </div>
+
+        <div class="page-actions">
+            <button type="button" class="btn-add" onclick="resetGroupModal(); openModal('group')">
+                + Додати групу
+            </button>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Група</th>
+                    <th>Факультет</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Groups.Any())
+                {
+                    @foreach (var g in Model.Groups)
+                    {
+                        <tr>
+                            <td><span class="tag tag-blue">@g.GroupNumber</span></td>
+                            <td>@g.FacultyName</td>
+                            <td>
+                                <div class="row-actions">
+                                    <button type="button"
+                                            class="btn-edit"
+                                            onclick="editGroup('@g.Id', '@Html.Raw(JavaScriptEncoder.Default.Encode(g.GroupNumber))', '@g.FacultyId')">
+                                        Редагувати
+                                    </button>
+
+                                    <form asp-action="DeleteGroup" method="post" onsubmit="return confirm('Видалити групу?')">
+                                        <input type="hidden" name="id" value="@g.Id" />
+                                        <input type="hidden" name="adminId" value="@Model.AdminId" />
+                                        <button type="submit" class="btn-del">Видалити</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3">
+                            <div class="empty-state">
+                                <div class="empty-title">Груп ще немає</div>
+                                <div class="empty-sub">Створіть факультет, а потім додайте першу групу.</div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="modal-bg open" id="errorModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Помилка <em>видалення</em></div>
+                <button type="button" class="modal-close" onclick="closeErrorModal()">✕</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-warning">
+                    @TempData["ErrorMessage"]
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-save" onclick="closeErrorModal()">
+                    Зрозуміло
+                </button>
+            </div>
+        </div>
+    </div>
+}
+@if (Model.CurrentTab == "Subjects")
+{
+    <div class="page-hd">
+        <div>
+            <div class="page-title">Список <em>предметів</em></div>
+            <div class="page-sub">Навчальні дисципліни установи</div>
+        </div>
+
+        <div class="page-actions">
+            <button type="button" class="btn-add" onclick="resetSubjectModal(); openModal('subject')">
+                + Додати предмет
+            </button>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Предмет</th>
+                    <th>Факультет</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Subjects.Any())
+                {
+                    @foreach (var s in Model.Subjects)
+                    {
+                        <tr>
+                            <td><span class="tag tag-gold">@s.Name</span></td>
+                            <td>@s.FacultyName</td>
+                            <td>
+                                <div class="row-actions">
+                                    <button type="button"
+                                            class="btn-edit"
+                                            onclick="editSubject('@s.Id', '@Html.Raw(JavaScriptEncoder.Default.Encode(s.Name))', '@s.FacultyId')">
+                                        Редагувати
+                                    </button>
+
+                                    <form asp-action="DeleteSubject" method="post" onsubmit="return confirm('Видалити предмет?')">
+                                        <input type="hidden" name="id" value="@s.Id" />
+                                        <input type="hidden" name="adminId" value="@Model.AdminId" />
+                                        <button type="submit" class="btn-del">Видалити</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3">
+                            <div class="empty-state">
+                                <div class="empty-title">Предметів ще немає</div>
+                                <div class="empty-sub">Створіть факультет, а потім додайте перший предмет.</div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<!-- MODAL TEACHER -->
+<div class="modal-bg" id="modal-teacher">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title">Вчитель</div>
+            <button type="button" class="modal-close" onclick="closeModal('teacher')">✕</button>
+        </div>
+
+        <form asp-action="CreateTeacher" method="post">
+            <input type="hidden" name="adminId" value="@Model.AdminId" />
+            <input type="hidden" name="Id" value="0" />
+
+            <div class="modal-body">
+                <div class="mfield">
+                    <label>ПІБ</label>
+                    <input type="text" name="FullName" required />
+                </div>
+
+                <div class="mfield">
+                    <label>Email</label>
+                    <input type="email" name="Email" required />
+                </div>
+
+                <div class="mfield">
+                    <label>Телефон</label>
+                    <input type="text" name="Phone" />
+                </div>
+
+                <div class="mfield">
+                    <label>Опис / освіта</label>
+                    <textarea name="EducationDescription" rows="2"></textarea>
+                </div>
+
+                <div class="mfield">
+                    <label>Логін</label>
+                    <input type="text" name="Login" required />
+                </div>
+
+                <div class="mfield">
+                    <label>Пароль</label>
+                    <input type="password" name="PasswordHash" />
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeModal('teacher')">Скасувати</button>
+                <button type="submit" class="btn-save">Зберегти</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL STUDENT -->
+<div class="modal-bg" id="modal-student">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title">Студент</div>
+            <button type="button" class="modal-close" onclick="closeModal('student')">✕</button>
+        </div>
+
+        <form asp-action="CreateStudent" method="post">
+            <input type="hidden" name="adminId" value="@Model.AdminId" />
+            <input type="hidden" name="Id" value="0" />
+
+            <div class="modal-body">
+                <div class="mfield">
+                    <label>ПІБ</label>
+                    <input type="text" name="FullName" required />
+                </div>
+
+                <div class="mfield">
+                    <label>Email</label>
+                    <input type="email" name="Email" required />
+                </div>
+
+                <div class="mfield">
+                    <label>Логін</label>
+                    <input type="text" name="Login" required />
+                </div>
+
+                <div class="mfield">
+                    <label>Пароль</label>
+                    <input type="password" name="PasswordHash" />
+                </div>
+
+                <div class="mfield">
+                    <label>Група</label>
+                    @if (Model.Groups.Any())
+                    {
+                        <select name="GroupId" required>
+                            <option value="">— оберіть групу —</option>
+                            @foreach (var g in Model.Groups)
+                            {
+                                <option value="@g.Id">@g.GroupNumber</option>
+                            }
+                        </select>
+                    }
+                    else
+                    {
+                        <div class="form-warning">Спочатку створіть факультет і групу.</div>
+                    }
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeModal('student')">Скасувати</button>
+                <button type="submit" class="btn-save" @(Model.Groups.Any() ? "" : "disabled")>Зберегти</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL FACULTY -->
+<div class="modal-bg" id="modal-faculty">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title">Факультет</div>
+            <button type="button" class="modal-close" onclick="closeModal('faculty')">✕</button>
+        </div>
+
+        <form asp-action="CreateFaculty" method="post">
+            <input type="hidden" name="adminId" value="@Model.AdminId" />
+            <input type="hidden" name="Id" value="0" />
+
+            <div class="modal-body">
+                <div class="mfield">
+                    <label>Назва факультету</label>
+                    <input type="text" name="Name" placeholder="Наприклад: Факультет інформатики" required />
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeModal('faculty')">Скасувати</button>
+                <button type="submit" class="btn-save">Зберегти</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL GROUP -->
+<div class="modal-bg" id="modal-group">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title">Група</div>
+            <button type="button" class="modal-close" onclick="closeModal('group')">✕</button>
+        </div>
+
+        <form asp-action="CreateGroup" method="post">
+            <input type="hidden" name="adminId" value="@Model.AdminId" />
+            <input type="hidden" name="Id" value="0" />
+
+            <div class="modal-body">
+                @if (!Model.Faculties.Any())
+                {
+                    <div class="form-warning">Спочатку створіть хоча б один факультет.</div>
+                }
+
+                <div class="mfield">
+                    <label>Номер / назва групи</label>
+                    <input type="text" name="GroupNumber" required />
+                </div>
+
+                <div class="mfield">
+                    <label>Факультет</label>
+                    <select name="FacultyId" required>
+                        <option value="">— оберіть факультет —</option>
+                        @foreach (var f in Model.Faculties)
+                        {
+                            <option value="@f.Id">@f.Name</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeModal('group')">Скасувати</button>
+                <button type="submit" class="btn-save" @(Model.Faculties.Any() ? "" : "disabled")>Зберегти</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL SUBJECT -->
+<div class="modal-bg" id="modal-subject">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title">Предмет</div>
+            <button type="button" class="modal-close" onclick="closeModal('subject')">✕</button>
+        </div>
+
+        <form asp-action="CreateSubject" method="post">
+            <input type="hidden" name="adminId" value="@Model.AdminId" />
+            <input type="hidden" name="Id" value="0" />
+
+            <div class="modal-body">
+                @if (!Model.Faculties.Any())
+                {
+                    <div class="form-warning">Спочатку створіть хоча б один факультет.</div>
+                }
+
+                <div class="mfield">
+                    <label>Назва предмету</label>
+                    <input type="text" name="Name" required />
+                </div>
+
+                <div class="mfield">
+                    <label>Факультет</label>
+                    <select name="FacultyId" required>
+                        <option value="">— оберіть факультет —</option>
+                        @foreach (var f in Model.Faculties)
+                        {
+                            <option value="@f.Id">@f.Name</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeModal('subject')">Скасувати</button>
+                <button type="submit" class="btn-save" @(Model.Faculties.Any() ? "" : "disabled")>Зберегти</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-bg" id="modal-teacher-groups">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title">Вчитель <em>→ групи</em></div>
+            <button type="button" class="modal-close" onclick="closeModal('teacher-groups')">✕</button>
+        </div>
+
+        <form asp-action="SaveTeacherGroups" method="post">
+            <input type="hidden" name="adminId" value="@Model.AdminId" />
+            <input type="hidden" name="teacherId" id="tg-teacher-id" />
+
+            <div class="modal-body">
+                <div class="check-list">
+                    @foreach (var g in Model.Groups)
+                    {
+                        <label class="check-item">
+                            <input type="checkbox" name="groupIds" value="@g.Id" />
+                            @g.GroupNumber
+                        </label>
+                    }
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeModal('teacher-groups')">Скасувати</button>
+                <button type="submit" class="btn-save">Зберегти</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-bg" id="modal-teacher-subjects">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title">Вчитель <em>→ предмети</em></div>
+            <button type="button" class="modal-close" onclick="closeModal('teacher-subjects')">✕</button>
+        </div>
+
+        <form asp-action="SaveTeacherSubjects" method="post">
+            <input type="hidden" name="adminId" value="@Model.AdminId" />
+            <input type="hidden" name="teacherId" id="ts-teacher-id" />
+
+            <div class="modal-body">
+                <div class="check-list">
+                    @foreach (var s in Model.Subjects)
+                    {
+                        <label class="check-item">
+                            <input type="checkbox" name="subjectIds" value="@s.Id" />
+                            @s.Name
+                        </label>
+                    }
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeModal('teacher-subjects')">Скасувати</button>
+                <button type="submit" class="btn-save">Зберегти</button>
+            </div>
+        </form>
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="modal-bg open" id="errorModal">
+                <div class="modal">
+                    <div class="modal-header">
+                        <div class="modal-title">@TempData["ErrorTitle"]</div>
+                        <button type="button" class="modal-close" onclick="closeErrorModal()">✕</button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="form-warning">
+                            @TempData["ErrorMessage"]
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-save" onclick="closeErrorModal()">Зрозуміло</button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    function openModal(name) {
+        const modal = document.getElementById('modal-' + name);
+        if (modal) modal.classList.add('open');
+    }
+
+    function closeModal(name) {
+        const modal = document.getElementById('modal-' + name);
+        if (modal) modal.classList.remove('open');
+    }
+
+    function setValue(modalName, fieldName, value) {
+        const field = document.querySelector(`#modal-${modalName} [name="${fieldName}"]`);
+        if (field) field.value = value ?? '';
+    }
+
+    function resetTeacherModal() {
+        setValue('teacher', 'Id', '0');
+        setValue('teacher', 'FullName', '');
+        setValue('teacher', 'Email', '');
+        setValue('teacher', 'Phone', '');
+        setValue('teacher', 'EducationDescription', '');
+        setValue('teacher', 'Login', '');
+        setValue('teacher', 'PasswordHash', '');
+    }
+
+    function editTeacher(id, fullName, email, phone, login) {
+        resetTeacherModal();
+        setValue('teacher', 'Id', id);
+        setValue('teacher', 'FullName', fullName);
+        setValue('teacher', 'Email', email);
+        setValue('teacher', 'Phone', phone);
+        setValue('teacher', 'Login', login);
+        openModal('teacher');
+    }
+
+    function resetStudentModal() {
+        setValue('student', 'Id', '0');
+        setValue('student', 'FullName', '');
+        setValue('student', 'Email', '');
+        setValue('student', 'Login', '');
+        setValue('student', 'PasswordHash', '');
+        setValue('student', 'GroupId', '');
+    }
+
+    function editStudent(id, fullName, email, login, groupId) {
+        resetStudentModal();
+        setValue('student', 'Id', id);
+        setValue('student', 'FullName', fullName);
+        setValue('student', 'Email', email);
+        setValue('student', 'Login', login);
+        setValue('student', 'GroupId', groupId);
+        openModal('student');
+    }
+
+    function resetFacultyModal() {
+        setValue('faculty', 'Id', '0');
+        setValue('faculty', 'Name', '');
+    }
+
+    function editFaculty(id, name) {
+        resetFacultyModal();
+        setValue('faculty', 'Id', id);
+        setValue('faculty', 'Name', name);
+        openModal('faculty');
+    }
+
+    function resetGroupModal() {
+        setValue('group', 'Id', '0');
+        setValue('group', 'GroupNumber', '');
+        setValue('group', 'FacultyId', '');
+    }
+
+    function editGroup(id, groupNumber, facultyId) {
+        resetGroupModal();
+        setValue('group', 'Id', id);
+        setValue('group', 'GroupNumber', groupNumber);
+        setValue('group', 'FacultyId', facultyId);
+        openModal('group');
+    }
+
+    function resetSubjectModal() {
+        setValue('subject', 'Id', '0');
+        setValue('subject', 'Name', '');
+        setValue('subject', 'FacultyId', '');
+    }
+
+    function editSubject(id, name, facultyId) {
+        resetSubjectModal();
+        setValue('subject', 'Id', id);
+        setValue('subject', 'Name', name);
+        setValue('subject', 'FacultyId', facultyId);
+        openModal('subject');
+    }
+
+    function openTeacherGroups(teacherId) {
+        document.getElementById('tg-teacher-id').value = teacherId;
+        openModal('teacher-groups');
+    }
+
+    function openTeacherSubjects(teacherId) {
+        document.getElementById('ts-teacher-id').value = teacherId;
+        openModal('teacher-subjects');
+    }
+
+    function closeErrorModal() {
+        const modal = document.getElementById('errorModal');
+        if (modal) {
+            modal.classList.remove('open');
+        }
+    }
+
+    document.querySelectorAll('.modal-bg').forEach(bg => {
+        bg.addEventListener('click', function (e) {
+            if (e.target === bg) {
+                bg.classList.remove('open');
+            }
+        });
+    });
+
+</script>

@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>@ViewData["Title"] — DiaryBook</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/LayoutInstitutionAdmin.css" asp-append-version="true" />
+</head>
+<body>
+
+    <header>
+        <a asp-controller="InstitutionAdmin" asp-action="Index" class="logo">
+            📖 Diary<span>Book</span>
+        </a>
+
+        <nav>
+            <a asp-action="Index" asp-route-adminId="@Model.AdminId" asp-route-tab="Teachers">👨‍🏫 Вчителі</a>
+            <a asp-action="Index" asp-route-adminId="@Model.AdminId" asp-route-tab="Students">🎓 Студенти</a>
+            <a asp-action="Index" asp-route-adminId="@Model.AdminId" asp-route-tab="Groups">📂 Групи</a>
+            <a asp-action="Index" asp-route-adminId="@Model.AdminId" asp-route-tab="Subjects">📚 Предмети</a>
+        </nav>
+
+        <div class="header-right">
+            <div class="institution-tag">@ViewBag.InstitutionName</div>
+            <div class="admin-avatar">А</div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside>
+            <div class="sidebar-section">
+                <div class="sidebar-title">Управління</div>
+                <a asp-controller="InstitutionAdmin" asp-action="Index"
+                   asp-route-adminId="@ViewBag.AdminId"
+                   asp-route-tab="Teachers"
+                   class="nav-link">
+                    👨‍🏫 Вчителі
+                </a>
+
+                <a asp-controller="InstitutionAdmin" asp-action="Index"
+                   asp-route-adminId="@ViewBag.AdminId"
+                   asp-route-tab="Students"
+                   class="nav-link">
+                    🎓 Студенти
+                </a>
+
+                <a asp-controller="InstitutionAdmin" asp-action="Index"
+                   asp-route-adminId="@ViewBag.AdminId"
+                   asp-route-tab="Groups"
+                   class="nav-link">
+                    📂 Групи
+                </a>
+
+                <a asp-controller="InstitutionAdmin" asp-action="Index"
+                   asp-route-adminId="@ViewBag.AdminId"
+                   asp-route-tab="Subjects"
+                   class="nav-link">
+                    📚 Предмети
+                </a>
+                <a asp-controller="InstitutionAdmin"
+                   asp-action="Index"
+                   asp-route-adminId="@ViewBag.AdminId"
+                   asp-route-tab="Faculties"
+                   class="nav-link @(ViewBag.CurrentTab == "Faculties" ? "active" : "")">
+                    🏛 Факультети
+                </a>
+               </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Зв'язки</div>
+                <a asp-action="Index"
+                   asp-controller="InstitutionAdmin"
+                   asp-route-adminId="@ViewBag.AdminId"
+                   asp-route-tab="TeacherGroups"
+                   class="sidebar-btn">
+                    🔗 Вчитель → Група
+                </a>
+
+                <a asp-action="Index"
+                   asp-controller="InstitutionAdmin"
+                   asp-route-adminId="@ViewBag.AdminId"
+                   asp-route-tab="TeacherSubjects"
+                   class="sidebar-btn">
+                    🔗 Вчитель → Предмет
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Акаунт</div>
+
+                <form asp-controller="InstitutionAdmin" asp-action="Logout" method="post">
+                    <button type="submit" class="sidebar-btn logout-btn">🚪 Вийти</button>
+                </form>
+            </div>
+        </aside>
+
+        <main>
+            @RenderBody()
+        </main>
+    </div>
+
+</body>
+</html>

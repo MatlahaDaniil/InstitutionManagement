@@ -1,0 +1,135 @@
+﻿@using InstitutionManagement.ViewModel
+@model RequestsViewModel
+
+@{
+    ViewData["Title"] = "Заявки";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="admin-page-shell">
+
+    <div class="page-hero">
+        <div>
+            <div class="page-title">Заявки</div>
+            <div class="page-sub">Перегляд і модерація запитів на підключення установ</div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid stats-grid request-stats">
+        <div class="glass-card stat-box">
+            <div class="stat-box-icon yellow">⏳</div>
+            <div>
+                <div class="stat-box-value">@Model.PendingCount</div>
+                <div class="stat-box-label">Очікують</div>
+            </div>
+        </div>
+
+        <div class="glass-card stat-box">
+            <div class="stat-box-icon green">✓</div>
+            <div>
+                <div class="stat-box-value">@Model.ApprovedCount</div>
+                <div class="stat-box-label">Підтверджено</div>
+            </div>
+        </div>
+
+        <div class="glass-card stat-box">
+            <div class="stat-box-icon red">✕</div>
+            <div>
+                <div class="stat-box-value">@Model.RejectedCount</div>
+                <div class="stat-box-label">Відхилено</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card requests-table-card">
+        <div class="card-header-line">
+            <div>
+                <div class="card-title-main">Список заявок</div>
+                <div class="card-title-sub">Відсортовано за датою створення</div>
+            </div>
+            <div class="header-chip">Total: @Model.Requests.Count</div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="admin-table requests-table">
+                <thead>
+                    <tr>
+                        <th>Користувач</th>
+                        <th>Установа</th>
+                        <th>Статус</th>
+                        <th>Дата</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Requests != null && Model.Requests.Any())
+                    {
+                        @foreach (var item in Model.Requests)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <div>
+                                            <div class="user-name">@item.ApplicantFullName</div>
+                                            <div class="user-email">@item.Email</div>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="institution-pill">@item.InstitutionName</span>
+                                </td>
+
+                                <td>
+                                    <span class="status-badge status-@item.Status.ToLower()">
+                                        @item.Status
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="mono-pill">@item.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
+                                </td>
+
+                                <td>
+                                    <div class="actions">
+
+                                        <form asp-action="Approve" method="post">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <button type="submit"
+                                                    class="btn-approve @(item.Status == "Approved" ? "active" : "")">
+                                                ✓ Підтвердити
+                                            </button>
+                                        </form>
+
+                                        <form asp-action="Reject" method="post">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <button type="submit"
+                                                    class="btn-reject @(item.Status == "Rejected" ? "active" : "")">
+                                                ✕ Відхилити
+                                            </button>
+                                        </form>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5">
+                                <div class="empty-state">
+                                    <div class="empty-icon">📭</div>
+                                    <div class="empty-title">Заявок не знайдено</div>
+                                    <div class="empty-sub">На цій вкладці зараз немає записів.</div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

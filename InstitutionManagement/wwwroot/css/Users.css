@@ -1,0 +1,94 @@
+﻿.users-table-card {
+    padding: 18px 18px 10px;
+}
+
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #7c6af7, #5a5df0);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 26px rgba(124, 106, 247, 0.28);
+    flex-shrink: 0;
+}
+
+.user-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f6f8ff;
+}
+
+.user-email {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #7f86aa;
+}
+
+.role-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border: 1px solid transparent;
+}
+
+.role-student {
+    color: #8fd2ff;
+    background: rgba(59, 130, 246, 0.14);
+    border-color: rgba(59, 130, 246, 0.24);
+}
+
+.role-teacher {
+    color: #c4b5fd;
+    background: rgba(124, 106, 247, 0.14);
+    border-color: rgba(124, 106, 247, 0.24);
+}
+
+.role-admin {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(239, 68, 68, 0.24);
+}
+
+.role-default {
+    color: #cbd5e1;
+    background: rgba(148, 163, 184, 0.14);
+    border-color: rgba(148, 163, 184, 0.24);
+}
+
+.institution-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(124, 106, 247, 0.08);
+    border: 1px solid rgba(124, 106, 247, 0.16);
+    color: #e5ddff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.extra-info {
+    color: #a9b0d3;
+    font-size: 13px;
+}
+
+.empty-dash {
+    color: #66708f;
+}

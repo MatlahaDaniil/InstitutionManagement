@@ -1,0 +1,46 @@
+﻿@using InstitutionManagement.ViewModel.InstitutionManagement.ViewModel
+@model TeacherDashboardViewModel
+@{
+    ViewData["Title"] = "Журнал";
+    Layout = "~/Views/Shared/_LayoutTeacher.cshtml";
+    ViewBag.TeacherId = Model.TeacherId;
+}
+<div class="table-card journal-select-card">
+    <div class="table-toolbar">
+        <div class="table-title">📖 Параметри журналу</div>
+    </div>
+
+    <form asp-action="Journal" method="get" class="journal-select-form">
+        <input type="hidden" name="teacherId" value="@Model.TeacherId" />
+
+        <div class="journal-field">
+            <label>Група</label>
+            <div class="field-help">Оберіть групу, для якої потрібно відкрити журнал.</div>
+
+            <select name="groupId" required>
+                <option value="">— оберіть групу —</option>
+                @foreach (var g in Model.Groups)
+                {
+                    <option value="@g.Id">@g.GroupNumber — @g.FacultyName</option>
+                }
+            </select>
+        </div>
+
+        <div class="journal-field">
+            <label>Предмет</label>
+            <div class="field-help">Оберіть предмет, оцінки з якого потрібно переглянути.</div>
+
+            <select name="subjectId" required>
+                <option value="">— оберіть предмет —</option>
+                @foreach (var s in Model.Subjects)
+                {
+                    <option value="@s.Id">@s.Name — @s.FacultyName</option>
+                }
+            </select>
+        </div>
+
+        <button type="submit" class="journal-submit">
+            Відкрити журнал →
+        </button>
+    </form>
+</div>

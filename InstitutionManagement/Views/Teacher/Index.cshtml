@@ -1,0 +1,121 @@
+﻿@using InstitutionManagement.ViewModel.InstitutionManagement.ViewModel
+@model TeacherDashboardViewModel
+
+@{
+    ViewData["Title"] = "Кабінет вчителя";
+    Layout = "~/Views/Shared/_LayoutTeacher.cshtml";
+    ViewBag.TeacherId = Model.TeacherId;
+}
+
+<div class="page-hd">
+    <div>
+        <div class="page-title">Вітаємо, <em>@Model.FullName</em></div>
+        <div class="page-sub">@Model.Email</div>
+    </div>
+</div>
+
+<div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-icon blue">📂</div>
+        <div>
+            <div class="stat-num">@Model.GroupsCount</div>
+            <div class="stat-lbl">Мої групи</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon gold">📚</div>
+        <div>
+            <div class="stat-num">@Model.SubjectsCount</div>
+            <div class="stat-lbl">Предмети</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">🎓</div>
+        <div>
+            <div class="stat-num">@Model.StudentsCount</div>
+            <div class="stat-lbl">Студенти</div>
+        </div>
+    </div>
+</div>
+
+<div class="teacher-grid">
+    <div class="table-card">
+        <div class="table-toolbar">
+            <div class="table-title">📂 Мої групи</div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Група</th>
+                    <th>Факультет</th>
+                    <th>Студенти</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Groups.Any())
+                {
+                    @foreach (var g in Model.Groups)
+                    {
+                        <tr>
+                            <td><span class="tag tag-blue">@g.GroupNumber</span></td>
+                            <td>@g.FacultyName</td>
+                            <td>@g.StudentsCount</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3">
+                            <div class="empty-state">
+                                <div class="empty-title">Груп ще немає</div>
+                                <div class="empty-sub">Адміністратор ще не прив’язав вас до груп.</div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-card">
+        <div class="table-toolbar">
+            <div class="table-title">📚 Мої предмети</div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Предмет</th>
+                    <th>Факультет</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Subjects.Any())
+                {
+                    @foreach (var s in Model.Subjects)
+                    {
+                        <tr>
+                            <td><span class="tag tag-gold">@s.Name</span></td>
+                            <td>@s.FacultyName</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="2">
+                            <div class="empty-state">
+                                <div class="empty-title">Предметів ще немає</div>
+                                <div class="empty-sub">Адміністратор ще не прив’язав вас до предметів.</div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

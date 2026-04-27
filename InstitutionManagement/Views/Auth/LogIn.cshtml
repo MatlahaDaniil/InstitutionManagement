@@ -1,0 +1,66 @@
+﻿@{
+    ViewData["Title"] = "LogIn";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вхід — Щоденник</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/LogIn.css" asp-append-version="true" />
+</head>
+<body>
+
+    <span class="deco deco-1">✦</span>
+    <span class="deco deco-2">✦</span>
+    <span class="deco deco-3">— Мій щоденник —</span>
+
+    <div class="card">
+        <div class="holes">
+            <div class="hole"></div>
+            <div class="hole"></div>
+            <div class="hole"></div>
+            <div class="hole"></div>
+        </div>
+
+        <div class="brand">
+            <div class="brand-icon">📖</div>
+            <div class="brand-name">DiaryBook</div>
+            <div class="brand-sub">Онлайн-щоденник для шкіл та інституцій</div>
+        </div>
+
+        <div class="divider"><span>вхід до системи</span></div>
+
+        <form asp-controller="Auth" asp-action="LogIn" method="post">
+            <div class="field">
+                <label>Логін</label>
+                <input type="text" name="Login" placeholder="Ваш логін..." autocomplete="username" required>
+            </div>
+
+            <div class="field">
+                <label>Пароль</label>
+                <input type="password" name="Password" placeholder="••••••••" autocomplete="current-password" required>
+            </div>
+
+            <button type="submit" class="btn-login">Відкрити щоденник →</button>
+        </form>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="error-message">
+                @ViewBag.Error
+            </div>
+        }
+
+        <div class="register-link">
+            Немає акаунту? <a asp-controller="Auth" asp-action="Request">Подати заявку</a>
+        </div>
+
+        <div class="page-stamp">стор. 1</div>
+    </div>
+
+</body>
+</html>

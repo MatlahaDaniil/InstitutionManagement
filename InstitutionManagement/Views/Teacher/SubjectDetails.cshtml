@@ -1,0 +1,87 @@
+﻿@model InstitutionManagement.ViewModel.TeacherSubjectDetailsViewModel
+
+@{
+    ViewData["Title"] = "Предмет";
+    Layout = "~/Views/Shared/_LayoutTeacher.cshtml";
+    ViewBag.TeacherId = Model.TeacherId;
+}
+
+<div class="page-hd">
+    <div>
+        <div class="page-title">Предмет <em>@Model.SubjectName</em></div>
+        <div class="page-sub">@Model.FacultyName</div>
+    </div>
+
+    <a asp-action="Subjects"
+       asp-route-teacherId="@Model.TeacherId"
+       class="btn-back">
+        ← До предметів
+    </a>
+</div>
+
+<div class="teacher-grid">
+
+    <!-- ГРУПИ -->
+    <div class="table-card">
+        <div class="table-toolbar">
+            <div class="table-title">📂 Групи</div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Група</th>
+                    <th>Факультет</th>
+                    <th>Студенти</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var g in Model.Groups)
+                {
+                    <tr>
+                        <td><span class="tag tag-blue">@g.GroupNumber</span></td>
+                        <td>@g.FacultyName</td>
+                        <td>@g.StudentsCount</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- СТУДЕНТИ -->
+    <div class="table-card">
+        <div class="table-toolbar">
+            <div class="table-title">🎓 Студенти</div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Студент</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var s in Model.Students)
+                {
+                    <tr>
+                        <td>
+                            <div class="person-cell">
+                                <div class="p-avatar">@s.Initials</div>
+                                <div>
+                                    <div class="p-name">@s.FullName</div>
+                                    <div class="p-email">@s.Email</div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>@s.Email</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

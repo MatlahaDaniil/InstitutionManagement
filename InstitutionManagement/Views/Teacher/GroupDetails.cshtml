@@ -1,0 +1,81 @@
+﻿@model InstitutionManagement.ViewModel.TeacherGroupDetailsViewModel
+
+@{
+    ViewData["Title"] = "Група";
+    Layout = "~/Views/Shared/_LayoutTeacher.cshtml";
+    ViewBag.TeacherId = Model.TeacherId;
+}
+
+<div class="page-hd">
+    <div>
+        <div class="page-title">Група <em>@Model.GroupNumber</em></div>
+        <div class="page-sub">@Model.FacultyName</div>
+    </div>
+
+    <a asp-controller="Teacher"
+       asp-action="Groups"
+       asp-route-teacherId="@Model.TeacherId"
+       class="btn-back">
+        ← До груп
+    </a>
+</div>
+
+<div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-icon green">🎓</div>
+        <div>
+            <div class="stat-num">@Model.Students.Count</div>
+            <div class="stat-lbl">Студентів у групі</div>
+        </div>
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="table-toolbar">
+        <div class="table-title">🎓 Список студентів</div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Студент</th>
+                <th>Email</th>
+                <th>Логін</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model.Students.Any())
+            {
+                @foreach (var s in Model.Students)
+                {
+                    <tr>
+                        <td>
+                            <div class="person-cell">
+                                <div class="p-avatar">@s.Initials</div>
+                                <div>
+                                    <div class="p-name">@s.FullName</div>
+                                    <div class="p-email">@s.Email</div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>@s.Email</td>
+                        <td><span class="tag tag-blue">@s.Login</span></td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3">
+                        <div class="empty-state">
+                            <div class="empty-title">Студентів ще немає</div>
+                            <div class="empty-sub">Адміністратор ще не додав студентів до цієї групи.</div>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

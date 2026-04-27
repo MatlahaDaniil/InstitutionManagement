@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>@ViewData["Title"] — Teacher</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/LayoutTeacher.css" asp-append-version="true" />
+</head>
+<body>
+
+    <header>
+        <a asp-controller="Teacher" asp-action="Index" asp-route-teacherId="@ViewBag.TeacherId" class="logo">
+            📖 Diary<span>Book</span>
+        </a>
+
+        <nav>
+            <a asp-controller="Teacher" asp-action="Index" asp-route-teacherId="@ViewBag.TeacherId">
+                🏠 Головна
+            </a>
+        </nav>
+
+        <div class="header-right">
+            <div class="institution-tag">Teacher</div>
+            <div class="admin-avatar">В</div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside>
+            <div class="sidebar-section">
+                <div class="sidebar-title">Кабінет вчителя</div>
+
+                <a asp-controller="Teacher" asp-action="Index" asp-route-teacherId="@ViewBag.TeacherId" class="sidebar-btn">
+                    🏠 Головна
+                </a>
+
+                <a asp-controller="Teacher" asp-action="Groups" asp-route-teacherId="@ViewBag.TeacherId" class="sidebar-btn">
+                    📂 Мої групи
+                </a>
+
+                <a asp-controller="Teacher" asp-action="Subjects" asp-route-teacherId="@ViewBag.TeacherId" class="sidebar-btn">
+                    📚 Мої предмети
+                </a>
+                <a asp-controller="Teacher" asp-action="JournalSelect" asp-route-teacherId="@ViewBag.TeacherId" class="sidebar-btn">
+                    📖 Журнал
+                </a>
+                <a asp-controller="Teacher" asp-action="Schedule" asp-route-teacherId="@ViewBag.TeacherId" class="sidebar-btn">
+                    🗓 Розклад
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Акаунт</div>
+
+                <a asp-controller="Auth" asp-action="LogIn" class="sidebar-btn logout-btn">
+                    🚪 Вийти
+                </a>
+            </div>
+        </aside>
+
+        <main>
+            @RenderBody()
+        </main>
+    </div>
+
+</body>
+</html>

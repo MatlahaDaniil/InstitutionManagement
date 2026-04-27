@@ -1,0 +1,82 @@
+﻿@using InstitutionManagement.ViewModel.InstitutionManagement.ViewModel
+@model StudentDashboardViewModel
+
+@{
+    ViewData["Title"] = "Кабінет студента";
+    Layout = "~/Views/Shared/_LayoutStudent.cshtml";
+    ViewBag.StudentId = Model.StudentId;
+}
+
+<div class="page-hd">
+    <div>
+        <div class="page-title">Вітаємо, <em>@Model.FullName</em></div>
+        <div class="page-sub">@Model.Email</div>
+    </div>
+</div>
+
+<div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-icon blue">📂</div>
+        <div>
+            <div class="stat-num">@Model.GroupNumber</div>
+            <div class="stat-lbl">Моя група</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon gold">📚</div>
+        <div>
+            <div class="stat-num">@Model.SubjectsCount</div>
+            <div class="stat-lbl">Предметів</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">⭐</div>
+        <div>
+            <div class="stat-num">@Model.AverageGrade</div>
+            <div class="stat-lbl">Середній бал</div>
+        </div>
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="table-toolbar">
+        <div class="table-title">📊 Оцінки по предметах</div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Предмет</th>
+                <th>Кількість оцінок</th>
+                <th>Середній бал</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model.SubjectGrades.Any())
+            {
+                @foreach (var s in Model.SubjectGrades)
+                {
+                    <tr>
+                        <td><span class="tag tag-gold">@s.SubjectName</span></td>
+                        <td>@s.GradesCount</td>
+                        <td><span class="grade-pill">@s.AverageGrade</span></td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3">
+                        <div class="empty-state">
+                            <div class="empty-title">Оцінок ще немає</div>
+                            <div class="empty-sub">Вчителі ще не виставили оцінки.</div>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

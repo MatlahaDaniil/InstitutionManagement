@@ -1,0 +1,53 @@
+﻿@model InstitutionManagement.ViewModel.TeacherGroupsViewModel
+
+@{
+    ViewData["Title"] = "Мої групи";
+    Layout = "~/Views/Shared/_LayoutTeacher.cshtml";
+    ViewBag.TeacherId = Model.TeacherId;
+}
+
+<div class="page-hd">
+    <div>
+        <div class="page-title">Мої <em>групи</em></div>
+        <div class="page-sub">Групи, до яких вас прив’язав адміністратор</div>
+    </div>
+</div>
+
+<div class="groups-grid">
+    @if (Model.Groups.Any())
+    {
+        @foreach (var g in Model.Groups)
+        {
+            <div class="group-card">
+                <div class="group-top">
+                    <div class="group-icon">📂</div>
+                    <div>
+                        <div class="group-name">@g.GroupNumber</div>
+                        <div class="group-faculty">@g.FacultyName</div>
+                    </div>
+                </div>
+
+                <div class="group-meta">
+                    <span>🎓 @g.StudentsCount студентів</span>
+                </div>
+
+                <a asp-controller="Teacher"
+                   asp-action="GroupDetails"
+                   asp-route-teacherId="@Model.TeacherId"
+                   asp-route-groupId="@g.Id"
+                   class="btn-open-group">
+                    Відкрити групу →
+                </a>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="table-card">
+            <div class="empty-state">
+                <div class="empty-title">Груп ще немає</div>
+                <div class="empty-sub">Адміністратор ще не прив’язав вас до жодної групи.</div>
+            </div>
+        </div>
+    }
+</div>

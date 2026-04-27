@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>@ViewData["Title"]</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/adminLayout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/adminPages.css" asp-append-version="true" />
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+            <nav>
+                <a asp-controller="SuperAdmin" asp-action="Requests" class="nav-item">
+                    ◈ Заявки
+                </a>
+
+                <a asp-controller="SuperAdmin" asp-action="Users" class="nav-item">
+                    👤 Користувачі
+                </a>
+
+                <a asp-controller="SuperAdmin" asp-action="Institutions" class="nav-item">
+                    🏫 Установи
+                </a>
+
+                <a asp-controller="SuperAdmin" asp-action="Stats" class="nav-item">
+                    📊 Статистика
+                </a>
+                <a asp-controller="SuperAdmin" asp-action="Logout" class="nav-item">
+                    ↪ Вийти
+                </a>
+
+            </nav>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <div class="page-title">@ViewData["Title"]</div>
+
+                <div class="user">
+                    <span>ADMIN</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+            <div class="content">
+                @RenderBody()
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

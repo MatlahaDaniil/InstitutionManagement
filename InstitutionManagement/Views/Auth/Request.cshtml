@@ -1,0 +1,84 @@
+﻿@{
+    ViewData["Title"] = "Request";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="~/css/Request.css" asp-append-version="true" />
+
+<span class="deco deco-1">✦</span>
+<span class="deco deco-2">✦</span>
+
+<div class="notebook">
+    <div class="cover-strip">
+        <span class="cover-title">📋 Заявка на реєстрацію установи</span>
+        <span class="cover-logo">📖 DiaryBook</span>
+    </div>
+
+    <div class="page">
+
+        <div class="form-header">
+            <div class="form-title">Підключіть вашу <em>установу</em></div>
+            <div class="form-desc">
+                Заповніть заявку — адміністратор розгляне її та надішле підтвердження.
+            </div>
+        </div>
+
+        <form asp-controller="Auth" asp-action="Request" method="post">
+
+            <div class="section-label">📚 Про установу</div>
+
+            <div class="field">
+                <label>Назва установи *</label>
+                <input type="text" name="InstitutionName" required maxlength="200">
+            </div>
+
+            <div class="section-label">👤 Відповідальна особа</div>
+
+            <div class="field">
+                <label>ПІБ *</label>
+                <input type="text" name="ApplicantFullName" required maxlength="200">
+            </div>
+
+            <div class="field">
+                <label>Email *</label>
+                <input type="email" name="Email" required maxlength="200">
+            </div>
+
+            <div class="field">
+                <label>Телефон</label>
+                <input type="tel" name="Phone" maxlength="30">
+            </div>
+
+            <div class="section-label">🔑 Облікові дані</div>
+
+            <div class="field">
+                <label>Логін *</label>
+                <input type="text" name="Login" required minlength="4" maxlength="50">
+            </div>
+
+            <div class="field">
+                <label>Пароль *</label>
+                <input type="password" name="PasswordHash" required minlength="8">
+            </div>
+
+            <div class="field">
+                <label>Підтвердження пароля *</label>
+                <input type="password" name="PasswordConfirm" required minlength="8">
+            </div>
+
+            <button type="submit" class="btn-submit">
+                Надіслати заявку →
+            </button>
+        </form>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="error-message">
+                @ViewBag.Error
+            </div>
+        }
+        <div class="register-link">
+            Маєте акаунт? <a asp-controller="Auth" asp-action="LogIn">Увійти</a>
+        </div>
+    </div>
+</div>

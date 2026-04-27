@@ -1,0 +1,182 @@
+﻿@model InstitutionManagement.ViewModel.TeacherScheduleViewModel
+
+@{
+    ViewData["Title"] = "Розклад";
+    Layout = "~/Views/Shared/_LayoutTeacher.cshtml";
+    ViewBag.TeacherId = Model.TeacherId;
+}
+
+<div class="page-hd">
+    <div>
+        <div class="page-title">Розклад</div>
+        <div class="page-sub">Оберіть групу та заповніть заняття на конкретний тиждень</div>
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="table-toolbar">
+        <div class="table-title">📂 Група</div>
+    </div>
+
+    <form method="get" asp-action="Schedule" class="schedule-select">
+        <input type="hidden" name="teacherId" value="@Model.TeacherId" />
+        <input type="hidden" name="weekStart" value="@Model.WeekStart.ToString("yyyy-MM-dd")" />
+
+        <select name="groupId" onchange="this.form.submit()">
+            <option value="">— оберіть групу —</option>
+
+            @foreach (var g in Model.Groups)
+            {
+                <option value="@g.Id" selected="@(Model.SelectedGroupId == g.Id)">
+                    @g.GroupNumber — @g.FacultyName
+                </option>
+            }
+        </select>
+    </form>
+</div>
+
+@if (Model.SelectedGroupId != null)
+{
+    <div class="week-nav">
+        <a asp-action="Schedule"
+           asp-route-teacherId="@Model.TeacherId"
+           asp-route-groupId="@Model.SelectedGroupId"
+           asp-route-weekStart="@Model.WeekStart.AddDays(-7).ToString("yyyy-MM-dd")">
+            ← Попередній
+        </a>
+
+        <div class="week-title">
+            @Model.WeekStart.ToString("dd.MM.yyyy")
+            —
+            @Model.WeekStart.AddDays(5).ToString("dd.MM.yyyy")
+        </div>
+
+        <a asp-action="Schedule"
+           asp-route-teacherId="@Model.TeacherId"
+           asp-route-groupId="@Model.SelectedGroupId"
+           asp-route-weekStart="@Model.WeekStart.AddDays(7).ToString("yyyy-MM-dd")">
+            Наступний →
+        </a>
+    </div>
+
+    <div class="schedule-grid">
+        <div></div>
+
+        @foreach (var date in Model.WeekDays)
+        {
+            <div class="schedule-day">
+                <div>@GetDayName(date)</div>
+                <small>@date.ToString("dd.MM")</small>
+            </div>
+        }
+
+        @for (int lesson = 1; lesson <= 7; lesson++)
+        {
+            <div class="lesson-num">@lesson</div>
+
+            @foreach (var date in Model.WeekDays)
+            {
+                var item = Model.ScheduleItems
+                .FirstOrDefault(x => x.LessonDate == date && x.LessonNumber == lesson);
+
+                <div class="schedule-cell"
+                     onclick="openModal('@date.ToString("yyyy-MM-dd")', @lesson)">
+
+                    @if (item != null)
+                    {
+                        <div class="cell-subject">@item.SubjectName</div>
+
+                        @if (!string.IsNullOrWhiteSpace(item.Description))
+                        {
+                            <div class="cell-desc">@item.Description</div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="cell-empty">+</div>
+                    }
+                </div>
+            }
+        }
+    </div>
+}
+else
+{
+    <div class="table-card" style="margin-top: 1rem;">
+        <div class="empty-state">
+            <div class="empty-title">Групу ще не обрано</div>
+            <div class="empty-sub">Оберіть групу вище, щоб відкрити її розклад.</div>
+        </div>
+    </div>
+}
+
+<div class="modal-bg" id="scheduleModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title">Додати заняття</div>
+            <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+
+        <form asp-action="SaveSchedule" method="post" class="modal-body">
+            <input type="hidden" name="teacherId" value="@Model.TeacherId" />
+            <input type="hidden" name="groupId" value="@Model.SelectedGroupId" />
+            <input type="hidden" name="lessonDate" id="modalDate" />
+            <input type="hidden" name="lessonNumber" id="modalLesson" />
+
+            <div class="mfield">
+                <label>Предмет</label>
+
+                <select name="subjectId" required>
+                    @foreach (var s in Model.Subjects)
+                    {
+                        <option value="@s.Id">@s.Name</option>
+                    }
+                </select>
+            </div>
+
+            <div class="mfield">
+                <label>Опис</label>
+                <input type="text" name="description" placeholder="Кабінет / нотатки" />
+            </div>
+
+            <div class="modal-footer">
+                <button type="submit" class="btn-save">Зберегти</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@functions {
+    private string GetDayName(DateOnly date)
+    {
+        return date.DayOfWeek switch
+        {
+            DayOfWeek.Monday => "Понеділок",
+            DayOfWeek.Tuesday => "Вівторок",
+            DayOfWeek.Wednesday => "Середа",
+            DayOfWeek.Thursday => "Четвер",
+            DayOfWeek.Friday => "Пʼятниця",
+            DayOfWeek.Saturday => "Субота",
+            DayOfWeek.Sunday => "Неділя",
+            _ => ""
+        };
+    }
+}
+
+<script>
+    function openModal(date, lesson) {
+        document.getElementById('modalDate').value = date;
+        document.getElementById('modalLesson').value = lesson;
+        document.getElementById('scheduleModal').classList.add('open');
+    }
+
+    function closeModal() {
+        document.getElementById('scheduleModal').classList.remove('open');
+    }
+
+    document.getElementById('scheduleModal').addEventListener('click', function (e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
+</script>

@@ -1,0 +1,80 @@
+﻿@model InstitutionManagement.ViewModel.TeacherJournalViewModel
+
+@{
+    ViewData["Title"] = "Журнал";
+    Layout = "~/Views/Shared/_LayoutTeacher.cshtml";
+    ViewBag.TeacherId = Model.TeacherId;
+}
+
+<div class="page-hd">
+    <div>
+        <div class="page-title">Журнал <em>@Model.GroupNumber</em></div>
+        <div class="page-sub">@Model.SubjectName</div>
+    </div>
+
+    <a asp-action="GroupDetails"
+       asp-route-teacherId="@Model.TeacherId"
+       asp-route-groupId="@Model.GroupId"
+       class="btn-back">
+        ← До групи
+    </a>
+</div>
+
+<div class="table-card">
+    <div class="table-toolbar">
+        <div class="table-title">📖 Оцінки студентів</div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Студент</th>
+                <th>Оцінки</th>
+                <th>Додати</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var s in Model.Students)
+            {
+                <tr>
+                    <td>
+                        <div class="p-name">@s.FullName</div>
+                        <div class="p-email">@s.Email</div>
+                    </td>
+
+                    <td>
+                        @if (s.Grades.Any())
+                        {
+                            foreach (var g in s.Grades)
+                            {
+                                <span class="grade-pill" title="@g.WorkType @g.GradeDate.ToString("dd.MM.yyyy")">
+                                    @g.Grade
+                                </span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="empty-grade">немає оцінок</span>
+                        }
+                    </td>
+
+                    <td>
+                        <form asp-action="AddGrade" method="post" class="grade-form">
+                            <input type="hidden" name="teacherId" value="@Model.TeacherId" />
+                            <input type="hidden" name="groupId" value="@Model.GroupId" />
+                            <input type="hidden" name="subjectId" value="@Model.SubjectId" />
+                            <input type="hidden" name="studentId" value="@s.StudentId" />
+
+                            <input type="number" name="grade" min="1" max="12" placeholder="12" required />
+                            <input type="text" name="workType" placeholder="Самостійна" required />
+                            <input type="text" name="comment" placeholder="Коментар" />
+
+                            <button type="submit" class="btn-save-small">+</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

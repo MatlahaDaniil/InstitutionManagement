@@ -1,0 +1,80 @@
+﻿@model InstitutionManagement.ViewModel.StudentGradesViewModel
+
+@{
+    ViewData["Title"] = "Мої оцінки";
+    Layout = "~/Views/Shared/_LayoutStudent.cshtml";
+    ViewBag.StudentId = Model.StudentId;
+}
+
+<div class="page-hd">
+    <div>
+        <div class="page-title">Мої <em>оцінки</em></div>
+        <div class="page-sub">@Model.FullName</div>
+    </div>
+</div>
+
+<div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-icon green">⭐</div>
+        <div>
+            <div class="stat-num">@Model.AverageGrade</div>
+            <div class="stat-lbl">Загальний середній бал</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon gold">📚</div>
+        <div>
+            <div class="stat-num">@Model.Subjects.Count</div>
+            <div class="stat-lbl">Предметів з оцінками</div>
+        </div>
+    </div>
+</div>
+
+<div class="grades-list">
+    @if (Model.Subjects.Any())
+    {
+        @foreach (var subject in Model.Subjects)
+        {
+            <div class="grade-subject-card">
+                <div class="grade-subject-header">
+                    <div>
+                        <div class="grade-subject-title">@subject.SubjectName</div>
+                        <div class="grade-subject-sub">@subject.GradesCount оцінок</div>
+                    </div>
+
+                    <div class="grade-average">
+                        @subject.AverageGrade
+                    </div>
+                </div>
+
+                <div class="grades-row">
+                    @foreach (var grade in subject.Grades)
+                    {
+                        <div class="grade-item">
+                            <div class="grade-value">@grade.Grade</div>
+                            <div class="grade-info">
+                                <div>@grade.WorkType</div>
+                                <span>@grade.GradeDate.ToString("dd.MM.yyyy")</span>
+
+                                @if (!string.IsNullOrWhiteSpace(grade.Comment))
+                                {
+                                    <small>@grade.Comment</small>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="table-card">
+            <div class="empty-state">
+                <div class="empty-title">Оцінок ще немає</div>
+                <div class="empty-sub">Вчителі ще не виставили оцінки.</div>
+            </div>
+        </div>
+    }
+</div>

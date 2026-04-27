@@ -1,0 +1,102 @@
+﻿@using InstitutionManagement.ViewModel
+@model StatsViewModel
+
+@{
+    ViewData["Title"] = "Статистика";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+
+<div class="admin-page-shell">
+
+    <div class="page-hero">
+        <div>
+            <div class="page-title">Статистика</div>
+            <div class="page-sub">Загальна аналітика по заявках у системі</div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid stats-grid stats-grid-top">
+        <div class="glass-card stat-box">
+            <div class="stat-box-icon blue">📨</div>
+            <div>
+                <div class="stat-box-value">@Model.TotalRequests</div>
+                <div class="stat-box-label">Всього заявок</div>
+            </div>
+        </div>
+
+        <div class="glass-card stat-box">
+            <div class="stat-box-icon green">✓</div>
+            <div>
+                <div class="stat-box-value">@Model.Approved</div>
+                <div class="stat-box-label">Підтверджено</div>
+            </div>
+        </div>
+
+        <div class="glass-card stat-box">
+            <div class="stat-box-icon red">✕</div>
+            <div>
+                <div class="stat-box-value">@Model.Rejected</div>
+                <div class="stat-box-label">Відхилено</div>
+            </div>
+        </div>
+
+        <div class="glass-card stat-box">
+            <div class="stat-box-icon yellow">⏳</div>
+            <div>
+                <div class="stat-box-value">@(Model.TotalRequests - Model.Approved - Model.Rejected)</div>
+                <div class="stat-box-label">Очікують</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card section-card stats-table-card">
+        <div class="card-header-line">
+            <div>
+                <div class="card-title-main">Динаміка заявок</div>
+                <div class="card-title-sub">Статистика по днях</div>
+            </div>
+            <div class="header-chip">Days: @(Model.DailyStats?.Count ?? 0)</div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="admin-table stats-table">
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Заявки</th>
+                        <th>Підтверджено</th>
+                        <th>Відхилено</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.DailyStats != null && Model.DailyStats.Any())
+                    {
+                        @foreach (var item in Model.DailyStats)
+                        {
+                            <tr>
+                                <td><span class="mono-pill">@item.Date.ToString("dd.MM.yyyy")</span></td>
+                                <td>@item.Total</td>
+                                <td>@item.Approved</td>
+                                <td>@item.Rejected</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4">
+                                <div class="empty-state">
+                                    <div class="empty-icon">📊</div>
+                                    <div class="empty-title">Статистика відсутня</div>
+                                    <div class="empty-sub">Для відображення поки недостатньо даних.</div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

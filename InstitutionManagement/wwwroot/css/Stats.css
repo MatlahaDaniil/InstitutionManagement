@@ -1,0 +1,17 @@
+﻿.stats-table-card {
+    padding: 18px 18px 10px;
+}
+
+.stats-grid-top {
+    margin-bottom: 22px;
+}
+
+.stats-note {
+    color: #8b90b3;
+    font-size: 13px;
+}
+
+.stats-table td,
+.stats-table th {
+    white-space: nowrap;
+}
